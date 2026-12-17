@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.1** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
+**Version 0.2** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
 
 > **How this doc works.** Kreso reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and Kreso can veto any of them.
 
@@ -24,7 +24,7 @@
 
 1. **Every run builds the town.** You always come home with something to spend, even after a death.
 2. **Choose your fight.** The body map shows what each incursion pays and what it throws at you. You pick the risk.
-3. **Weapon + skills = your build.** The sword, spear and bow each play differently. The secondary and special skills change how.
+3. **Your weapon is your kit, and the run evolves it.** The weapon you carry gives you your primary and secondary skills. In the run, DNA adaptations evolve them. You don't start with a special skill.
 4. **Everything is data.** Buildings, costs, resources, incursions, weapons, skills, germs and bosses are JSON files. New content means a new JSON entry, not new code.
 
 ---
@@ -32,20 +32,20 @@
 ## 3. Core loop
 
 **Meta loop (minutes to hours):**
-Town → walk to the **Tree** → **body map** → pick an incursion → **run** → come home with resources → **build, upgrade, craft** → go again, stronger, to harder places.
+Town → walk to the **Tree** → **body map** → pick an incursion → **run** → come home with resources and **blueprints** → **build, craft, research** → go again, stronger, to harder places.
 
 **Run loop (5–8 min):**
 Enter → 3–4 combat rooms → boss room → exit portal home.
-Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA meter offers **1 of 3 adaptations** for this run.
+Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA meter offers **1 of 3 adaptations** that evolve your weapon's skills for this run. Rare finds: **blueprints** (new adaptations to research at home) and **medicines** (short timed buffs).
 
 **What you keep:**
 
-| Outcome | Resources | In-run adaptations |
-|---|---|---|
-| Boss killed | 100% + boss loot (incl. Stem Crystal) | Lost |
-| Died | 50% | Lost |
+| Outcome | Resources | Blueprints | In-run adaptations |
+|---|---|---|---|
+| Boss killed | 100% + boss loot (incl. Stem Crystal) | All | Lost |
+| Died | 50% | All | Lost |
 
-**[Gale's call]** In-run DNA adaptations stay from the prototype (they are the run-to-run variety). Town upgrades are the permanent power.
+**[Gale's call]** Blueprints are always kept, even on a death. They are rare, and losing one feels terrible.
 
 ---
 
@@ -58,19 +58,19 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 
 ### 4.2 Layout
 - **Fixed layout**, built from concept art (one top-down plan). Not procedural.
-- **Central square** with the **Bloodstream Tree**. Five building plots in a ring around it, joined by paths.
+- **Central square** with the **Bloodstream Tree**. Four building plots in a ring around it, joined by paths.
 - Each plot shows its building at its current level: **L0 = rubble**, L1–L3 = bigger and brighter versions.
 - Walk up to a building and press **E** to open its panel: what it does, the next level's cost and what that level unlocks.
 
-### 4.3 Buildings [Gale's call]
+### 4.3 Buildings (Kreso's list; names and levels are [Gale's call])
 
 | Building | What it does | Unlocks by level |
 |---|---|---|
 | **Bloodstream Tree** (centre) | Opens the body map; travel | L0 Lungs · L1 Gut · L2 Bone Marrow · L3 harder tiers |
-| **Bone Forge** | Crafts and upgrades weapons | L1 Spear · L2 Bow · L3 weapon tier 2 |
-| **Gene Lab** | Unlocks and equips secondary and special skills; adds adaptations to the run pool | L1 1st secondary + special · L2 2nd of each · L3 rare adaptations |
-| **Marrow Gym** | Upgrades your character | Max HP, damage, dash charges, DNA gain |
-| **Mitochondrion** | Makes Oxygen + Glucose after every run | Output grows per level |
+| **Armory** | Crafts and upgrades **weapons and armor** | L1 Spear + armor 1 · L2 Bow + armor 2 · L3 weapon tier 2 |
+| **Marrow Gym** | **Character upgrades:** buy stat levels | Each level raises the stat caps (4.4) |
+| **Adaptation Lab** | **Research what you can adapt with.** Turn blueprints from runs into adaptations | Each level allows a higher blueprint tier (4.5) |
+| **Medicine Lab** | **Research exotic substances** found on runs, and upgrade their effects | Each level adds a substance or boosts one (4.6) |
 
 **Rule:** every level of every building costs resources, and the costs, effects and unlocks are data.
 
@@ -82,6 +82,27 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 | Enzymes (damage) | +10% | 3 |
 | Cilia (dash charges) | +1 charge | 2 |
 | Metabolism (DNA gain) | +15% | 3 |
+| Flagellum (move speed) | +5% | 2 |
+
+**Armor** (Armory) is a single slot: damage reduction plus one perk, e.g. *Chitin Plate*: −15% damage taken; *Spiked Membrane*: attackers take 5 damage.
+
+### 4.5 Adaptation Lab: blueprints → adaptations
+- **Blueprints drop in runs:** 1 guaranteed from each boss, a small chance from a rare elite or a resource node. Each one is an adaptation you don't own yet (e.g. *"Acid Spit"*: your secondary leaves a puddle).
+- **At home:** spend resources at the Adaptation Lab to **build** the blueprint. It then joins the DNA pick pool for every run.
+- **Start:** a small starter pool (about 6 adaptations) is unlocked, so run 1 already has DNA picks. [Gale's call]
+- **Lab level** sets which blueprint tiers you can build (L1 common, L2 rare, L3 exotic).
+- **Special skills come from here.** A special skill (Engulf, Cytokine Burst) is a rare blueprint. Once built, it can be offered as a DNA pick in a run and then fills the Q slot for that run. [Gale's call]
+
+### 4.6 Medicine Lab: exotic substances
+- **Substances** are rare in-run pickups: short timed buffs. You carry **1**, and **R** uses it. [Gale's call]
+- The Medicine Lab **researches** which substances can appear in runs and **upgrades** their strength and duration.
+
+| Substance | Effect (base) | Unlocked at |
+|---|---|---|
+| **Antibiotic** | Bacteria take +50% damage, 12 s | L1 |
+| **Adrenaline** | +30% move + attack speed, 10 s | L2 |
+| **Painkiller** | −50% damage taken, 10 s | L2 |
+| (L3) | +50% duration on all researched substances | L3 |
 
 ---
 
@@ -109,7 +130,8 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 - **Waves:** each room spawns 2–3 waves from the incursion's enemy pool. Difficulty adds count and tougher germs.
 - **Drops:** germs drop **resources** (by the incursion's loot table) and **DNA**. Both magnet to you.
 - **Resource nodes:** some rooms have crystal nodes you break for extra or scarce resources.
-- **DNA adaptations:** a full meter pauses and offers 1 of 3 (Safe or Risky), as in the prototype. Gone at run end.
+- **DNA adaptations:** a full meter pauses and offers 1 of 3 (Safe or Risky), as in the prototype. They evolve your **primary and secondary** (e.g. more projectiles, a puddle on hit, a slam on dash). Only adaptations you've built at the Adaptation Lab are offered. Gone at run end.
+- **Blueprints and medicines:** rare drops (bosses, elites, nodes). Blueprints go home with you; medicines are used in the run.
 - **Boss:** the boss room ends the run. Killing the boss opens the exit portal home.
 
 ---
@@ -125,34 +147,34 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 | Aim | Mouse |
 | Dash | Space |
 | Primary (weapon) | LMB: tap = combo, hold = alternate |
-| Secondary (skill) | RMB: tap, hold = charged |
-| Special (skill) | Q, on cooldown |
+| Secondary (weapon) | RMB: tap, hold = charged |
+| Special | Q, on cooldown (empty until you find one in the run) |
+| Medicine | R |
 | Interact | E |
 
-### 7.2 Weapons (the primary)
-Weapons are crafted at the Bone Forge. You take one into a run.
+### 7.2 Weapons = primary + secondary
+**The weapon you carry defines your primary and secondary skills.** Weapons are crafted at the Armory, and you take one into a run. In the run, DNA adaptations evolve both skills. [Gale's call for the secondaries]
 
-| Weapon | Tap (combo) | Hold (alternate) | Plays like |
-|---|---|---|---|
-| **Sword** (start) | 3-hit arc combo, finisher | Spin slash around you | Close, wide, safe |
-| **Spear** | 2 thrusts + lunge finisher, long and narrow, pierces | Charged dash-thrust through a line | Mid range, lines of germs |
-| **Bow** | Fast single shots | Charged piercing arrow | Long range, weak up close |
+| Weapon | Primary tap (combo) | Primary hold | Secondary (RMB) | Plays like |
+|---|---|---|---|---|
+| **Sword** (start) | 3-hit arc combo, finisher | Spin slash | **Heavy Slam:** slow smash, hold for a bigger ring; breaks shells | Close, wide, safe |
+| **Spear** | 2 thrusts + lunge, pierces | Charged dash-thrust | **Harpoon:** throw, pulls the germ to you | Mid range, lines |
+| **Bow** | Fast single shots | Charged piercing arrow | **Volley:** fan of 5 arrows, hold to widen | Long range, weak up close |
 
-### 7.3 Skills: secondary and special
-Unlocked at the Gene Lab, then you equip **one of each**. Secondary = slow and heavy. Special = a spell on a cooldown. [Gale's call]
+### 7.3 Special skills
+- **You don't start with one.** The Q slot is empty at the start of every run.
+- Specials are rare blueprints (4.5). Once built, one can show up as a DNA pick and fills Q for that run. [Gale's call]
 
-| Slot | Skill | What it does |
-|---|---|---|
-| Secondary | **Heavy Slam** | Slow ground smash, hold to charge a bigger ring; breaks shells |
-| Secondary | **Pseudopod Hook** | Whip that pulls a germ to you |
-| Special | **Engulf** | Swallow a weakened germ: kill it, heal, double DNA |
-| Special | **Cytokine Burst** | Nova around you that burns everything nearby |
+| Special | What it does |
+|---|---|
+| **Engulf** | Swallow a weakened germ: kill it, heal, double DNA |
+| **Cytokine Burst** | Nova around you that burns everything nearby |
 
 ### 7.4 Enemies need tools (Kreso's DOOM Eternal rule)
 Each germ is weak to a specific tool, so the build matters:
 - **Shelled** → Heavy Slam or dash (weapons barely scratch it)
-- **Spitter / Lobber** (keep away) → bow, Pseudopod Hook
-- **Swarms** → Cytokine Burst, spear lines
+- **Spitter / Lobber** (keep away) → bow, Harpoon
+- **Swarms** → Volley, Cytokine Burst, spear lines
 - **Brute** (high poise) → charged attacks to stagger it
 
 ---
@@ -164,8 +186,8 @@ Each germ is weak to a specific tool, so the build matters:
 | Germ | Behaviour | Weak to |
 |---|---|---|
 | Chaser | Walks up, telegraphs, bites | anything |
-| Spitter | Keeps distance, shoots | bow, hook |
-| Lobber | Lobs acid that leaves a puddle | bow, hook |
+| Spitter | Keeps distance, shoots | bow, harpoon |
+| Lobber | Lobs acid that leaves a puddle | bow, harpoon |
 | Brute | Big, slow, high poise, smash | charged hits |
 | Shelled | Shell blocks weapons | slam, dash |
 | Bloater | Pops when killed, hurts germs too | ranged |
@@ -181,8 +203,8 @@ Each germ is weak to a specific tool, so the build matters:
 
 | Resource | Rarity | Where from |
 |---|---|---|
-| **Oxygen** | common | Lungs germs, Mitochondrion |
-| **Glucose** | common | Gut germs, Mitochondrion |
+| **Oxygen** | common | Lungs germs |
+| **Glucose** | common | Gut germs |
 | **Iron** | uncommon | Lungs + Marrow germs, nodes |
 | **Calcium** | uncommon | Gut + Marrow germs, nodes |
 | **Stem Crystal** | scarce | bosses, rare nodes |
@@ -200,6 +222,7 @@ The prototype's runtime is the base. Engineers may **port that code**, but no pr
 - **ActionController:** one action at a time, priorities (default 0, dash 1, stagger 2–9, death 10), interruptible windows, every action restores what it changed in End.
 - **Skills = states + tags + effects**, all JSON. Weapons are just a primary slot loadout (combo steps + hold alternate).
 - **Adaptations = rules:** Proc (on event, maybe spawn), Mod (change everything with a tag, e.g. projectiles +1), Rewrite (add tags to a skill). They combine with any weapon and skill.
+- **Medicines** are timed buffs: the same Mod rules with a duration.
 
 ---
 
@@ -208,7 +231,7 @@ The prototype's runtime is the base. Engineers may **port that code**, but no pr
 Sketches only. The engineers own the real format.
 
 ```json
-{ "id": "bone_forge", "levels": [
+{ "id": "armory", "levels": [
   { "cost": {} },
   { "cost": { "calcium": 10, "glucose": 20 }, "unlocks": ["weapon:spear"] },
   { "cost": { "iron": 15, "stem_crystal": 1 }, "unlocks": ["weapon:bow"] } ] }
@@ -223,7 +246,17 @@ Sketches only. The engineers own the real format.
 { "id": "spear", "slot": "primary",
   "combo": ["spear_thrust_1", "spear_thrust_2", "spear_lunge"],
   "hold": "spear_charge_thrust",
-  "craft": { "building": "bone_forge", "level": 1 } }
+  "secondary": "harpoon",
+  "craft": { "building": "armory", "level": 1 } }
+```
+```json
+{ "id": "bp_acid_spit", "kind": "blueprint", "adaptation": "acid_spit",
+  "tier": 1, "build": { "building": "adaptation_lab", "cost": { "glucose": 15, "calcium": 3 } } }
+```
+```json
+{ "id": "antibiotic", "kind": "medicine", "duration": 12,
+  "mods": [{ "targetTag": "bacteria", "stat": "damageTaken", "mul": 1.5 }],
+  "requires": "medicine_lab:1" }
 ```
 
 ---
@@ -239,11 +272,11 @@ Sketches only. The engineers own the real format.
 
 ## 13. Scope
 
-**In:** town with 5 buildings (L0–L3), NPC intro, Tree + body map, 3 incursions, 3 bosses, 3 weapons, 2 secondaries + 2 specials, 6 germs, 5 resources, character upgrades, in-run adaptations, save, death and return.
+**In:** Tree + 4 buildings (L0–L3), NPC intro, body map, 3 incursions, 3 bosses, 3 weapons (each with its secondary), 2 armors, 2 specials, blueprints, 3 medicines, 6 germs, 5 resources, character upgrades, in-run adaptations, save, death and return.
 
-**Out:** story, dialogue trees, procedural town, more than 3 incursions, inventory beyond weapon + 2 skills, shops and traders, multiplayer, final art.
+**Out:** story, dialogue trees, procedural town, more than 3 incursions, inventory beyond weapon + armor + 1 medicine, shops and traders, multiplayer, final art.
 
-**Cut order if late:** 3rd incursion → Mitochondrion → 2nd secondary/special → Bow → building L3.
+**Cut order if late:** 3rd incursion → armor → Medicine Lab down to Antibiotic only → 2nd special → Bow → building L3.
 
 ---
 
@@ -252,12 +285,12 @@ Sketches only. The engineers own the real format.
 | # | By (Fri 18 Dec) | Kreso sees |
 |---|---|---|
 | M0 | 00:30 | New repo, CI, Pages; a capsule moves around the block-out town |
-| M1 | 04:00 | **Thin full loop:** NPC → Tree → map → Lungs (2 rooms + boss) → home → build the Forge → craft the spear → run again |
-| M2 | 10:00 | **Breadth:** all weapons, skills, buildings, incursions, bosses, upgrades, save |
+| M1 | 04:00 | **Thin full loop:** NPC → Tree → map → Lungs (2 rooms + boss) → home → build the Armory → craft the spear → run again |
+| M2 | 10:00 | **Breadth:** all weapons, skills, buildings, blueprints, medicines, incursions, bosses, upgrades, save |
 | M3 | 16:00 | **Feel + balance:** juice, sound, UI, a 30-minute progression that feels good |
 | M4 | 21:00 | **Lock:** bug fixes only, full QA pass, showcase build |
 
-**Owners:** rex = data runtime, economy, save · ivy = weapons, skills, germ AI, bosses · kai = repo, scene flow, HUD and menus, QA · pix = town layout concept + body map image · echo = sound · Gale = this doc, content numbers, feel reviews, cuts.
+**Owners:** rex = data runtime, economy, blueprints, medicines, save · ivy = weapons + their secondaries, specials · vex = germs + bosses · atlas = town block-out, run rooms, biome tints · nova = NPC intro, body map, building panels, resource HUD · kai = repo, scene flow, debug, QA · pix = town layout concept + body map image · echo = sound + VFX · Gale = this doc, content numbers, feel reviews, cuts.
 
 ---
 
@@ -266,3 +299,4 @@ Sketches only. The engineers own the real format.
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 17 Dec 23:30 | First version from Kreso's final plan |
+| 0.2 | 17 Dec 23:45 | Kreso: no starting special; weapon = primary + secondary, evolved in the run. Buildings are now Armory (weapons + armor), Marrow Gym (stats), Adaptation Lab (blueprints → adaptations) and Medicine Lab (timed buffs). Gene Lab and Mitochondrion removed. |
