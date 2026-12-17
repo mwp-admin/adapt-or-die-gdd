@@ -1,8 +1,8 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.4** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
+**Version 0.4.1** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
-> **How this doc works.** Kreso reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and Kreso can veto any of them.
+> **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
 ---
 
@@ -15,7 +15,7 @@
 | **References** | **Heroes of Hammerwatch 2** (closest to the gameplay we want: hordes, a town you upgrade between runs, per-run picks on top of permanent progress), Hades / Ember Knights (combat feel). Not copies: the gameplay should sit close to HoH2. |
 | **Platform** | Web, desktop browser, keyboard + mouse (gamepad nice to have) |
 | **Tech** | Three.js + TypeScript + Vite, public GitHub repo, GitHub Pages |
-| **Art** | **Block-out only** (simple coloured shapes) until Kreso orders art. No prototype art carries over. |
+| **Art** | **Block-out only** (simple coloured shapes) until the owner orders art. No prototype art carries over. |
 | **Story** | None. One dying NPC tells you to rebuild. That is all. |
 | **Jam** | Showcase Fri 18 Dec, 23:00. Lock 21:00. |
 
@@ -63,7 +63,7 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 - Each plot shows its building at its current level: **L0 = rubble**, L1–L3 = bigger and brighter versions.
 - Walk up to a building and press **E** to open its panel: what it does, the next level's cost and what that level unlocks.
 
-### 4.3 Buildings (Kreso's list; names and levels are [Gale's call])
+### 4.3 Buildings (owner's list; names and levels are [Gale's call])
 
 | Building | What it does | Unlocks by level |
 |---|---|---|
@@ -146,7 +146,7 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 ## 7. Player
 
 ### 7.1 Camera and controls
-- Fixed camera, pulled back, about 55° down, follows smoothly. No orbit. **No jump** (Kreso cut it).
+- Fixed camera, pulled back, about 55° down, follows smoothly. No orbit. **No jump** (owner's call).
 
 | Action | Keyboard + mouse |
 |---|---|
@@ -177,7 +177,7 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 | **Engulf** | Swallow a weakened germ: kill it, heal, double DNA |
 | **Cytokine Burst** | Nova around you that burns everything nearby |
 
-### 7.4 No enemy weaknesses (Kreso)
+### 7.4 No enemy weaknesses (owner's call)
 Germs are **not** weak to specific tools. Every weapon can kill every germ. Variety comes from how germs behave, not from counters.
 
 ---
@@ -284,7 +284,7 @@ Sketches only. The engineers own the real format.
 
 ## 14. Production
 
-| # | By (Fri 18 Dec) | Kreso sees |
+| # | By (Fri 18 Dec) | Owner sees |
 |---|---|---|
 | M0 | 00:30 | New repo, CI, Pages; a capsule moves around the block-out town |
 | M1 | 04:00 | **Thin full loop:** NPC → Tree → map → Lungs (2 rooms + boss) → home → build the Armory → craft the spear → run again |
@@ -300,7 +300,8 @@ Sketches only. The engineers own the real format.
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1 | 17 Dec 23:30 | First version from Kreso's final plan |
-| 0.2 | 17 Dec 23:45 | Kreso: no starting special; weapon = primary + secondary, evolved in the run. Buildings are now Armory (weapons + armor), Marrow Gym (stats), Adaptation Lab (blueprints → adaptations) and Medicine Lab (timed buffs). Gene Lab and Mitochondrion removed. |
-| 0.3 | 17 Dec 23:40 | Kreso: no enemy weaknesses (DOOM Eternal rule cut). Every weapon kills every germ. Shelled germ removed (5 germs); Marrow Colossus no longer needs a slam. |
-| 0.4 | 18 Dec 00:00 | Kreso: Heroes of Hammerwatch 2 is a reference for the gameplay. Added to Overview; §6 lists what we take (hordes, room hazards + chests, town shapes the next run) and what we don't. |
+| 0.1 | 17 Dec 23:30 | First version from the owner's final plan |
+| 0.2 | 17 Dec 23:45 | Owner: no starting special; weapon = primary + secondary, evolved in the run. Buildings are now Armory (weapons + armor), Marrow Gym (stats), Adaptation Lab (blueprints → adaptations) and Medicine Lab (timed buffs). Gene Lab and Mitochondrion removed. |
+| 0.3 | 17 Dec 23:40 | Owner: no enemy weaknesses (DOOM Eternal rule cut). Every weapon kills every germ. Shelled germ removed (5 germs); Marrow Colossus no longer needs a slam. |
+| 0.4 | 18 Dec 00:00 | Owner: Heroes of Hammerwatch 2 is a reference for the gameplay. Added to Overview; §6 lists what we take (hordes, room hazards + chests, town shapes the next run) and what we don't. |
+| 0.4.1 | 17 Dec 23:45 | Owner: no personal names in public docs. Names replaced with "the owner". |

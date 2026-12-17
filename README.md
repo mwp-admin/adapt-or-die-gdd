@@ -4,4 +4,4 @@
 - **Same doc as text:** [GDD.md](GDD.md)
 - **How it changed:** [commit history](../../commits/main)
 
-Every change Kreso asks for is one commit. `GDD.md` is the source; `node build-pdf.mjs` rebuilds the PDF.
+Every change the owner asks for is one commit. `GDD.md` is the source; `node build-pdf.mjs` rebuilds the PDF.
