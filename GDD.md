@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.3** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
+**Version 0.4** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
 
 > **How this doc works.** Kreso reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and Kreso can veto any of them.
 
@@ -12,6 +12,7 @@
 |---|---|
 | **Pitch** | You are a white blood cell. Germs have wrecked your home town inside the human body. Travel through the bloodstream to fight infections, bring back molecules and rebuild. |
 | **Genre** | Progressive 3D action roguelite (Hades / Ember Knights combat + a hub that grows between runs) |
+| **References** | **Heroes of Hammerwatch 2** (closest to the gameplay we want: hordes, a town you upgrade between runs, per-run picks on top of permanent progress), Hades / Ember Knights (combat feel). Not copies: the gameplay should sit close to HoH2. |
 | **Platform** | Web, desktop browser, keyboard + mouse (gamepad nice to have) |
 | **Tech** | Three.js + TypeScript + Vite, public GitHub repo, GitHub Pages |
 | **Art** | **Block-out only** (simple coloured shapes) until Kreso orders art. No prototype art carries over. |
@@ -133,6 +134,12 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 - **DNA adaptations:** a full meter pauses and offers 1 of 3 (Safe or Risky), as in the prototype. They evolve your **primary and secondary** (e.g. more projectiles, a puddle on hit, a slam on dash). Only adaptations you've built at the Adaptation Lab are offered. Gone at run end.
 - **Blueprints and medicines:** rare drops (bosses, elites, nodes). Blueprints go home with you; medicines are used in the run.
 - **Boss:** the boss room ends the run. Killing the boss opens the exit portal home.
+
+**What we take from Heroes of Hammerwatch 2 [Gale's call]:**
+- **Hordes, not duels.** Rooms throw many weak germs (Chasers in packs of 6–10) with a few strong ones mixed in. Area hits and adaptations that spread damage feel great because of it.
+- **Rooms have things besides germs:** 1–2 simple hazards per room (acid pools, spike membranes) and a breakable **chest/node** worth detouring for.
+- **The town changes the next run:** building levels unlock things you see at run start (e.g. Medicine Lab buff, Armory weapon choice). Already in §4; HoH2 confirms it.
+- **Not taken:** open world, quests, classes, co-op, gear enchanting. Too big for one day.
 
 ---
 
@@ -296,3 +303,4 @@ Sketches only. The engineers own the real format.
 | 0.1 | 17 Dec 23:30 | First version from Kreso's final plan |
 | 0.2 | 17 Dec 23:45 | Kreso: no starting special; weapon = primary + secondary, evolved in the run. Buildings are now Armory (weapons + armor), Marrow Gym (stats), Adaptation Lab (blueprints → adaptations) and Medicine Lab (timed buffs). Gene Lab and Mitochondrion removed. |
 | 0.3 | 17 Dec 23:40 | Kreso: no enemy weaknesses (DOOM Eternal rule cut). Every weapon kills every germ. Shelled germ removed (5 germs); Marrow Colossus no longer needs a slam. |
+| 0.4 | 18 Dec 00:00 | Kreso: Heroes of Hammerwatch 2 is a reference for the gameplay. Added to Overview; §6 lists what we take (hordes, room hazards + chests, town shapes the next run) and what we don't. |
