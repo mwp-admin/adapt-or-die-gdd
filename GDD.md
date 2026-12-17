@@ -117,8 +117,8 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 | Incursion | Biome look | Germs | Boss | Main loot | Unlock |
 |---|---|---|---|---|---|
 | **Lung Infection** | airy, pale blue | Chaser, Spitter, Bloater | **Spore Queen** | Oxygen, Iron | start |
-| **Gut Outbreak** | warm yellow, wet | Chaser, Lobber, Shelled | **Gut Worm** | Glucose, Calcium | Tree L1 |
-| **Marrow Siege** | bone white, hard | Brute, Shelled, Spitter, Lobber | **Marrow Colossus** | Iron, Calcium, Stem Crystal | Tree L2 |
+| **Gut Outbreak** | warm yellow, wet | Chaser, Lobber, Bloater | **Gut Worm** | Glucose, Calcium | Tree L1 |
+| **Marrow Siege** | bone white, hard | Brute, Chaser, Spitter, Lobber | **Marrow Colossus** | Iron, Calcium, Stem Crystal | Tree L2 |
 
 Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot table, difficulty, unlock rule.
 
@@ -157,7 +157,7 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 
 | Weapon | Primary tap (combo) | Primary hold | Secondary (RMB) | Plays like |
 |---|---|---|---|---|
-| **Sword** (start) | 3-hit arc combo, finisher | Spin slash | **Heavy Slam:** slow smash, hold for a bigger ring; breaks shells | Close, wide, safe |
+| **Sword** (start) | 3-hit arc combo, finisher | Spin slash | **Heavy Slam:** slow smash, hold for a bigger ring | Close, wide, safe |
 | **Spear** | 2 thrusts + lunge, pierces | Charged dash-thrust | **Harpoon:** throw, pulls the germ to you | Mid range, lines |
 | **Bow** | Fast single shots | Charged piercing arrow | **Volley:** fan of 5 arrows, hold to widen | Long range, weak up close |
 
@@ -170,12 +170,8 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 | **Engulf** | Swallow a weakened germ: kill it, heal, double DNA |
 | **Cytokine Burst** | Nova around you that burns everything nearby |
 
-### 7.4 Enemies need tools (Kreso's DOOM Eternal rule)
-Each germ is weak to a specific tool, so the build matters:
-- **Shelled** → Heavy Slam or dash (weapons barely scratch it)
-- **Spitter / Lobber** (keep away) → bow, Harpoon
-- **Swarms** → Volley, Cytokine Burst, spear lines
-- **Brute** (high poise) → charged attacks to stagger it
+### 7.4 No enemy weaknesses (Kreso)
+Germs are **not** weak to specific tools. Every weapon can kill every germ. Variety comes from how germs behave, not from counters.
 
 ---
 
@@ -183,19 +179,18 @@ Each germ is weak to a specific tool, so the build matters:
 
 **Germs** (block-out shapes, one colour each; behaviours proven in the prototype):
 
-| Germ | Behaviour | Weak to |
-|---|---|---|
-| Chaser | Walks up, telegraphs, bites | anything |
-| Spitter | Keeps distance, shoots | bow, harpoon |
-| Lobber | Lobs acid that leaves a puddle | bow, harpoon |
-| Brute | Big, slow, high poise, smash | charged hits |
-| Shelled | Shell blocks weapons | slam, dash |
-| Bloater | Pops when killed, hurts germs too | ranged |
+| Germ | Behaviour |
+|---|---|
+| Chaser | Walks up, telegraphs, bites |
+| Spitter | Keeps distance, shoots |
+| Lobber | Lobs acid that leaves a puddle |
+| Brute | Big, slow, high poise (shrugs off light hits), smash |
+| Bloater | Pops when killed, hurts germs too |
 
 **Bosses** (one per incursion, 2 phases each):
 - **Spore Queen:** floats, fires spore volleys, spawns Chasers. Phase 2: spore clouds on the floor.
 - **Gut Worm:** burrows and erupts under you, charges in lines. Phase 2: splits into two halves.
-- **Marrow Colossus:** shelled giant; slam it to crack the shell, then hit the core. Phase 2: bone shards rain down.
+- **Marrow Colossus:** bone giant; slow smashes send shockwave rings you dash through. Phase 2: bone shards rain down.
 
 ---
 
@@ -272,7 +267,7 @@ Sketches only. The engineers own the real format.
 
 ## 13. Scope
 
-**In:** Tree + 4 buildings (L0–L3), NPC intro, body map, 3 incursions, 3 bosses, 3 weapons (each with its secondary), 2 armors, 2 specials, blueprints, 3 medicines, 6 germs, 5 resources, character upgrades, in-run adaptations, save, death and return.
+**In:** Tree + 4 buildings (L0–L3), NPC intro, body map, 3 incursions, 3 bosses, 3 weapons (each with its secondary), 2 armors, 2 specials, blueprints, 3 medicines, 5 germs, 5 resources, character upgrades, in-run adaptations, save, death and return.
 
 **Out:** story, dialogue trees, procedural town, more than 3 incursions, inventory beyond weapon + armor + 1 medicine, shops and traders, multiplayer, final art.
 
@@ -300,3 +295,4 @@ Sketches only. The engineers own the real format.
 |---|---|---|
 | 0.1 | 17 Dec 23:30 | First version from Kreso's final plan |
 | 0.2 | 17 Dec 23:45 | Kreso: no starting special; weapon = primary + secondary, evolved in the run. Buildings are now Armory (weapons + armor), Marrow Gym (stats), Adaptation Lab (blueprints → adaptations) and Medicine Lab (timed buffs). Gene Lab and Mitochondrion removed. |
+| 0.3 | 17 Dec 23:40 | Kreso: no enemy weaknesses (DOOM Eternal rule cut). Every weapon kills every germ. Shelled germ removed (5 germs); Marrow Colossus no longer needs a slam. |
