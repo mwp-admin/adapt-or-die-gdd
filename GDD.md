@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.4.1** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
+**Version 0.5** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
 > **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
@@ -113,22 +113,26 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 - Tapping an incursion shows its card: **name, biome, threat level, enemy types, boss, loot** (resource icons). Locked ones show what unlocks them.
 - **Go** starts the run there.
 
-### 5.1 Incursions (jam set) [Gale's call]
+### 5.1 Incursions (jam set)
 
-| Incursion | Biome look | Germs | Boss | Main loot | Unlock |
-|---|---|---|---|---|---|
-| **Lung Infection** | airy, pale blue | Chaser, Spitter, Bloater | **Spore Queen** | Oxygen, Iron | start |
-| **Gut Outbreak** | warm yellow, wet | Chaser, Lobber, Bloater | **Gut Worm** | Glucose, Calcium | Tree L1 |
-| **Marrow Siege** | bone white, hard | Brute, Chaser, Spitter, Lobber | **Marrow Colossus** | Iron, Calcium, Stem Crystal | Tree L2 |
+**Body parts are themes, not enemy lists (owner's call).** A body part sets the look, the resources and the environment features. Germs from all 4 families mix in every incursion; the threat level decides which germs can appear (§8.3).
 
-Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot table, difficulty, unlock rule.
+| Incursion | Biome look | Environment features | Main loot | Unlock |
+|---|---|---|---|---|
+| **Lung Infection** | airy, pale blue | air gusts that push you, alveoli bubble pillars | Oxygen, Iron | start |
+| **Gut Outbreak** | warm yellow, wet | acid pools, slippery mucus floor | Glucose, Calcium | Tree L1 |
+| **Marrow Siege** | bone white, hard | bone spike membranes, narrow pillar lanes | Iron, Calcium, Stem Crystal | Tree L2 |
+
+**Boss [Gale's call]:** rolled per visit from the bosses unlocked so far and shown on the incursion card before **Go**. The first Lungs visit is always the **Colony Colossus**. Each boss guarantees its own blueprint.
+
+Each incursion is one JSON entry: biome, room count, environment features, threat level, boss pool, loot table, unlock rule.
 
 ---
 
 ## 6. Runs
 
 - **Rooms:** 3–4 combat rooms + 1 boss room. Each room is a block-out arena (walls, pillars, hazards) tinted by the biome. Doors lock until the room is cleared.
-- **Waves:** each room spawns 2–3 waves from the incursion's enemy pool. Difficulty adds count and tougher germs.
+- **Waves:** each room spawns 2–3 waves. A room draws from **2 families** (so it reads clearly), and the pair changes room to room. Difficulty adds count and tougher germs.
 - **Drops:** germs drop **resources** (by the incursion's loot table) and **DNA**. Both magnet to you.
 - **Resource nodes:** some rooms have crystal nodes you break for extra or scarce resources.
 - **DNA adaptations:** a full meter pauses and offers 1 of 3 (Safe or Risky), as in the prototype. They evolve your **primary and secondary** (e.g. more projectiles, a puddle on hit, a slam on dash). Only adaptations you've built at the Adaptation Lab are offered. Gone at run end.
@@ -136,7 +140,7 @@ Each incursion is one JSON entry: biome, room count, enemy pool, boss, loot tabl
 - **Boss:** the boss room ends the run. Killing the boss opens the exit portal home.
 
 **What we take from Heroes of Hammerwatch 2 [Gale's call]:**
-- **Hordes, not duels.** Rooms throw many weak germs (Chasers in packs of 6–10) with a few strong ones mixed in. Area hits and adaptations that spread damage feel great because of it.
+- **Hordes, not duels.** Rooms throw many weak germs (Coccus in packs of 6–10) with a few strong ones mixed in. Area hits and adaptations that spread damage feel great because of it.
 - **Rooms have things besides germs:** 1–2 simple hazards per room (acid pools, spike membranes) and a breakable **chest/node** worth detouring for.
 - **The town changes the next run:** building levels unlock things you see at run start (e.g. Medicine Lab buff, Armory weapon choice). Already in §4; HoH2 confirms it.
 - **Not taken:** open world, quests, classes, co-op, gear enchanting. Too big for one day.
@@ -184,20 +188,38 @@ Germs are **not** weak to specific tools. Every weapon can kill every germ. Vari
 
 ## 8. Enemies and bosses
 
-**Germs** (block-out shapes, one colour each; behaviours proven in the prototype):
+**4 families, 3 germs + 1 boss each (owner's call).** Every family covers the same jobs (swarm / ranged / heavy or ambush) its own way, so each one reads and plays differently. Every germ has **one feature** its look is built around. No weaknesses: every weapon kills every germ.
 
-| Germ | Behaviour |
-|---|---|
-| Chaser | Walks up, telegraphs, bites |
-| Spitter | Keeps distance, shoots |
-| Lobber | Lobs acid that leaves a puddle |
-| Brute | Big, slow, high poise (shrugs off light hits), smash |
-| Bloater | Pops when killed, hurts germs too |
+### 8.1 Germs
 
-**Bosses** (one per incursion, 2 phases each):
-- **Spore Queen:** floats, fires spore volleys, spawns Chasers. Phase 2: spore clouds on the floor.
-- **Gut Worm:** burrows and erupts under you, charges in lines. Phase 2: splits into two halves.
-- **Marrow Colossus:** bone giant; slow smashes send shockwave rings you dash through. Phase 2: bone shards rain down.
+| Family (shape, colour) | Germ | Role | What it does | Tell / counter | Tier |
+|---|---|---|---|---|---|
+| **Bacteria** (round + rod, green) | Coccus | swarm | packs of 8, rush in, bite. *Huge mouth* | floor wedge before the bite | 1 |
+| | Bacillus | heavy | fat rod, charges in a straight line, high poise | glows, a line on the floor; step aside | 2 |
+| | Toxin Bloater | hazard | waddles in, pops on death, hurts germs too. *Glowing sac* | swells before popping | 1 |
+| **Viruses** (hard geometric, purple) | Capsid | ranged | keeps distance, aimed shots. *Big nozzle* | nozzle flashes; dash through | 1 |
+| | Phage | ambush | leaps onto you on spindly legs | landing circle; dash out | 2 |
+| | Replicator | support | hangs back, copies a nearby virus every few seconds | kill it first | 3 |
+| **Fungi** (caps + spores, orange/pink) | Puffball | artillery | lobs spore blobs that leave puddles. *Mortar cap* | landing circle fills | 1 |
+| | Hypha | turret | roots, sends a spike line along the floor | cracks race toward you | 2 |
+| | Sporeling | swarm | small hoppers hatch from puddles left too long | kill fast | 3 |
+| **Parasites** (segmented, red/brown) | Leech | swarm | latches on and drains you | dash to shake it off | 3 |
+| | Burrower | ambush | dives, a bump tracks you, then it erupts | the bump stops and shakes | 2 |
+| | Fluke | heavy | big plated segments, slow smash. *Giant head-plate* | long wind-up | 1 |
+
+Tier 1 germs reuse the prototype's AI as data (Chaser, Spitter, Lobber, Bloater, Brute). New behaviours: line charge, leap, copy, ground spike, burrow (shared with the Gut Worm), latch.
+
+### 8.2 Bosses (2 phases each)
+- **Colony Colossus** (Bacteria): a giant of packed bacteria; slow smashes send shockwave rings you dash through. Phase 2: breaks into Coccus packs plus a small, fast core.
+- **Capsid Prime** (Viruses): a floating icosahedron spinning out rotating bullet rings with gaps to dash through. Phase 2: its faces fly off as 4 mini Capsids. *Showcase boss.*
+- **Spore Queen** (Fungi): floats, fires spore volleys, spawns Sporelings. Phase 2: spore clouds cover the floor and the safe spots move.
+- **Gut Worm** (Parasites): burrows, erupts under you, charges in lines. Phase 2: splits into two halves.
+
+### 8.3 Threat level [Gale's call]
+- **Threat 1** (first Lungs): tier 1 germs only.
+- **Threat 2:** adds tier 2. **Threat 3+:** all tiers, more elites.
+
+**Build order:** Bacteria complete first (M1), the rest at M2. **Cut first if late:** Leech latch (becomes a plain swarm), then Sporeling hatching.
 
 ---
 
@@ -205,10 +227,10 @@ Germs are **not** weak to specific tools. Every weapon can kill every germ. Vari
 
 | Resource | Rarity | Where from |
 |---|---|---|
-| **Oxygen** | common | Lungs germs |
-| **Glucose** | common | Gut germs |
-| **Iron** | uncommon | Lungs + Marrow germs, nodes |
-| **Calcium** | uncommon | Gut + Marrow germs, nodes |
+| **Oxygen** | common | Lungs |
+| **Glucose** | common | Gut |
+| **Iron** | uncommon | Lungs + Marrow, nodes |
+| **Calcium** | uncommon | Gut + Marrow, nodes |
 | **Stem Crystal** | scarce | bosses, rare nodes |
 
 - Resources are shown as small coloured crystals in the world and as a counter on the HUD.
@@ -240,9 +262,9 @@ Sketches only. The engineers own the real format.
 ```
 ```json
 { "id": "lungs", "name": "Lung Infection", "biome": "lungs", "rooms": 3,
-  "enemies": ["chaser", "spitter", "bloater"], "boss": "spore_queen",
+  "threat": 1, "bosses": ["colony_colossus"], "features": ["air_gust", "alveoli_pillar"],
   "loot": { "oxygen": [3, 6], "iron": [0, 2] },
-  "difficulty": 1, "requires": "tree:0" }
+  "requires": "tree:0" }
 ```
 ```json
 { "id": "spear", "slot": "primary",
@@ -274,11 +296,11 @@ Sketches only. The engineers own the real format.
 
 ## 13. Scope
 
-**In:** Tree + 4 buildings (L0–L3), NPC intro, body map, 3 incursions, 3 bosses, 3 weapons (each with its secondary), 2 armors, 2 specials, blueprints, 3 medicines, 5 germs, 5 resources, character upgrades, in-run adaptations, save, death and return.
+**In:** Tree + 4 buildings (L0–L3), NPC intro, body map, 3 incursions, 4 bosses, 3 weapons (each with its secondary), 2 armors, 2 specials, blueprints, 3 medicines, 12 germs in 4 families, 5 resources, character upgrades, in-run adaptations, save, death and return.
 
 **Out:** story, dialogue trees, procedural town, more than 3 incursions, inventory beyond weapon + armor + 1 medicine, shops and traders, multiplayer, final art.
 
-**Cut order if late:** 3rd incursion → armor → Medicine Lab down to Antibiotic only → 2nd special → Bow → building L3.
+**Cut order if late:** Leech latch → Sporeling hatching → 3rd incursion → armor → Medicine Lab down to Antibiotic only → 2nd special → Bow → building L3.
 
 ---
 
@@ -305,3 +327,4 @@ Sketches only. The engineers own the real format.
 | 0.3 | 17 Dec 23:40 | Owner: no enemy weaknesses (DOOM Eternal rule cut). Every weapon kills every germ. Shelled germ removed (5 germs); Marrow Colossus no longer needs a slam. |
 | 0.4 | 18 Dec 00:00 | Owner: Heroes of Hammerwatch 2 is a reference for the gameplay. Added to Overview; §6 lists what we take (hordes, room hazards + chests, town shapes the next run) and what we don't. |
 | 0.4.1 | 17 Dec 23:45 | Owner: no personal names in public docs. Names replaced with "the owner". |
+| 0.5 | 18 Dec 00:00 | Owner: 4 enemy families (Bacteria, Viruses, Fungi, Parasites), 3 germs + 1 boss each (§8). Families mix in every incursion; body parts set only look, resources and environment features (§5.1). Bosses: Colony Colossus replaces Marrow Colossus, Capsid Prime added. |
