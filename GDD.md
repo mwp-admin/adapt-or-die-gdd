@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.2** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
+**Version 0.3** · 17 Dec 2026 · Owner: Gale (Game Director) · Source: Kreso's final plan (17 Dec, 23:15)
 
 > **How this doc works.** Kreso reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and Kreso can veto any of them.
 
