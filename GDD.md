@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.6** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
+**Version 0.7** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
 > **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
@@ -36,7 +36,7 @@
 Town → walk to the **Tree** → **body map** → pick an incursion → **run** → come home with resources and **blueprints** → **build, craft, research** → go again, stronger, to harder places.
 
 **Run loop (5–8 min):**
-Enter → 3–4 combat rooms → boss room → exit portal home.
+Enter → fight through a generated level → boss arena at the end → exit portal home.
 Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA meter offers **1 of 3 adaptations** that evolve your weapon's skills for this run. Rare finds: **blueprints** (new adaptations to research at home) and **medicines** (short timed buffs).
 
 **What you keep:**
@@ -131,17 +131,18 @@ Each incursion is one JSON entry: biome, room count, environment features, threa
 
 ## 6. Runs
 
-- **Rooms:** 3–4 combat rooms + 1 boss room. Each room is a block-out arena (walls, pillars, hazards) tinted by the biome. Doors lock until the room is cleared.
-- **Waves:** each room spawns 2–3 waves. A room draws from **2 families** (so it reads clearly), and the pair changes room to room. Difficulty adds count and tougher germs.
+- **A run is one generated level, not an arena (owner's call).** You move through it from the **entrance** to the **end**, killing what's in the way. The layout is generated from data per visit: a winding path of open chambers joined by corridors, with side branches and dead ends that hold chests and nodes. Tinted by the biome.
+- **Monsters live in the level:** packs are placed along the path when the level is generated (no waves, no locked doors). You see them ahead and choose how to engage. Each section of the level draws from **2 families** (so it reads clearly), and the pair changes along the way. Threat level adds pack count and tougher germs.
+- **The end:** the last chamber is the boss arena. It seals when you enter.
 - **Drops:** germs drop **resources** (by the incursion's loot table) and **DNA**. Both magnet to you.
-- **Resource nodes:** some rooms have crystal nodes you break for extra or scarce resources.
+- **Resource nodes:** some chambers have crystal nodes you break for extra or scarce resources.
 - **DNA adaptations:** a full meter pauses and offers 1 of 3 (Safe or Risky), as in the prototype. They evolve your **primary and secondary** (e.g. more projectiles, a puddle on hit, a slam on dash). Only adaptations you've built at the Adaptation Lab are offered. Gone at run end.
 - **Blueprints and medicines:** rare drops (bosses, elites, nodes). Blueprints go home with you; medicines are used in the run.
-- **Boss:** the boss room ends the run. Killing the boss opens the exit portal home.
+- **Boss:** the boss arena ends the run. Killing the boss opens the exit portal home.
 
 **What we take from Heroes of Hammerwatch 2 [Gale's call]:**
-- **Hordes, not duels.** Rooms throw many weak germs (Coccus in packs of 6–10) with a few strong ones mixed in. Area hits and adaptations that spread damage feel great because of it.
-- **Rooms have things besides germs:** 1–2 simple hazards per room (acid pools, spike membranes) and a breakable **chest/node** worth detouring for.
+- **Hordes, not duels.** The level is full of weak germs (Coccus in packs of 6–10) with a few strong ones mixed in. Area hits and adaptations that spread damage feel great because of it.
+- **Levels have things besides germs:** 1–2 simple hazards per chamber (acid pools, spike membranes) and a breakable **chest/node** worth detouring for.
 - **The town changes the next run:** building levels unlock things you see at run start (e.g. Medicine Lab buff, Armory weapon choice). Already in §4; HoH2 confirms it.
 - **Not taken:** open world, quests, classes, co-op, gear enchanting. Too big for one day.
 
@@ -261,7 +262,7 @@ Sketches only. The engineers own the real format.
   { "cost": { "iron": 15, "stem_crystal": 1 }, "unlocks": ["weapon:bow"] } ] }
 ```
 ```json
-{ "id": "lungs", "name": "Lung Infection", "biome": "lungs", "rooms": 3,
+{ "id": "lungs", "name": "Lung Infection", "biome": "lungs", "level": { "chambers": 6, "branches": 2, "packs": [5, 7] },
   "threat": 1, "bosses": ["colony_colossus"], "features": ["air_gust", "alveoli_pillar"],
   "loot": { "oxygen": [3, 6], "iron": [0, 2] },
   "requires": "tree:0" }
@@ -310,7 +311,7 @@ The game stays block-out until the owner orders the visual pass. These images se
 
 <p><img src="art/player_final.jpg" width="40%"></p>
 
-**Buildings, ruined (L0) → rebuilt:** the Tree grows with its level (L1 → L3). The Armory, Marrow Gym, Adaptation Lab and Medicine Lab each show their ruined and rebuilt state.
+**Buildings, ruined (L0) → rebuilt (being redrawn: they don't match the town style key yet):** the Tree grows with its level (L1 → L3). The Armory, Marrow Gym, Adaptation Lab and Medicine Lab each show their ruined and rebuilt state.
 
 <p><img src="art/cal_tree.jpg" width="49%"> <img src="art/bld_armory.jpg" width="49%"></p>
 <p><img src="art/bld_marrow_gym.jpg" width="32%"> <img src="art/bld_adaptation_lab.jpg" width="32%"> <img src="art/bld_medicine_lab.jpg" width="32%"></p>
@@ -320,11 +321,11 @@ The game stays block-out until the owner orders the visual pass. These images se
 <p><img src="art/fam_bacteria.jpg" width="49%"> <img src="art/fam_viruses.jpg" width="49%"></p>
 <p><img src="art/fam_fungi.jpg" width="49%"> <img src="art/fam_parasites.jpg" width="49%"></p>
 
-**Body parts (incursion rooms):** Lungs, Gut, Marrow.
+**Body parts:** Lungs, Gut, Marrow. (Being redrawn: these show arenas. The new set shows a generated level from above, full of germs, with the path from entrance to end.)
 
 <p><img src="art/room_lungs.jpg" width="32%"> <img src="art/room_gut.jpg" width="32%"> <img src="art/room_marrow.jpg" width="32%"></p>
 
-**Items:** weapons (sword, spear, bow) and resources (Oxygen, Glucose, Iron, Calcium, Stem Crystal).
+**Items:** weapons (sword, spear, bow; being redrawn with simpler shapes) and resources (Oxygen, Glucose, Iron, Calcium, Stem Crystal).
 
 <p><img src="art/items_weapons.jpg" width="49%"> <img src="art/items_resources.jpg" width="49%"></p>
 
@@ -332,7 +333,7 @@ The game stays block-out until the owner orders the visual pass. These images se
 
 <p><img src="art/target_lungs.jpg" width="49%"> <img src="art/target_gut.jpg" width="49%"></p>
 
-**Effects:** the main combat moments (slash, thrust, slam, dash, impact, telegraph, acid, hurt, death, adapt).
+**Effects:** the main combat moments (slash, thrust, slam, dash, impact, telegraph, acid, hurt, death, adapt). (Being redrawn: bigger and brighter, so each effect reads clearly.)
 
 <p><img src="art/fx_contact.jpg" width="100%"></p>
 
@@ -353,12 +354,12 @@ The game stays block-out until the owner orders the visual pass. These images se
 | # | By (Fri 18 Dec) | Owner sees |
 |---|---|---|
 | M0 | 00:30 | New repo, CI, Pages; a capsule moves around the block-out town |
-| M1 | 04:00 | **Thin full loop:** NPC → Tree → map → Lungs (2 rooms + boss) → home → build the Armory → craft the spear → run again |
+| M1 | 04:00 | **Thin full loop:** NPC → Tree → map → Lungs (short generated level + boss) → home → build the Armory → craft the spear → run again |
 | M2 | 10:00 | **Breadth:** all weapons, skills, buildings, blueprints, medicines, incursions, bosses, upgrades, save |
 | M3 | 16:00 | **Feel + balance:** juice, sound, UI, a 30-minute progression that feels good |
 | M4 | 21:00 | **Lock:** bug fixes only, full QA pass, showcase build |
 
-**Owners:** rex = data runtime, economy, blueprints, medicines, save · ivy = weapons + their secondaries, specials · vex = germs + bosses · atlas = town block-out, run rooms, biome tints · nova = NPC intro, body map, building panels, resource HUD · kai = repo, scene flow, debug, QA · pix = town layout concept + body map image · echo = sound + VFX · Gale = this doc, content numbers, feel reviews, cuts.
+**Owners:** rex = data runtime, economy, blueprints, medicines, save · ivy = weapons + their secondaries, specials · vex = germs + bosses · atlas = town block-out, level generator, biome tints · nova = NPC intro, body map, building panels, resource HUD · kai = repo, scene flow, debug, QA · pix = town layout concept + body map image · echo = sound + VFX · Gale = this doc, content numbers, feel reviews, cuts.
 
 ---
 
@@ -373,3 +374,4 @@ The game stays block-out until the owner orders the visual pass. These images se
 | 0.4.1 | 17 Dec 23:45 | Owner: no personal names in public docs. Names replaced with "the owner". |
 | 0.5 | 18 Dec 00:00 | Owner: 4 enemy families (Bacteria, Viruses, Fungi, Parasites), 3 germs + 1 boss each (§8). Families mix in every incursion; body parts set only look, resources and environment features (§5.1). Bosses: Colony Colossus replaces Marrow Colossus, Capsid Prime added. |
 | 0.6 | 18 Dec 01:05 | Owner: concept art for the whole GDD in one style. New §12.1: style rules (simple shapes, opaque glossy, no outlines), locked player, buildings L0 → rebuilt, 4 enemy family sheets, body-part rooms, items, fidelity targets, effects. The game stays block-out. |
+| 0.7 | 18 Dec 01:15 | Owner: a run is a generated level you move through to the end, killing germs placed along the way, not a chain of arenas (§2, §6). Art review: buildings don't match the style, weapons need simpler shapes, effects are barely visible, levels show arenas. All four are being redrawn; monsters stay as is. |
