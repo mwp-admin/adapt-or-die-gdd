@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.8** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
+**Version 0.9** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
 > **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
@@ -68,7 +68,7 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 
 | Building | What it does | Unlocks by level |
 |---|---|---|
-| **Bloodstream Tree** (centre) | Opens the body map; travel | L0 Lungs · L1 Gut · L2 Bone Marrow · L3 harder tiers |
+| **Bloodstream Tree** (centre) | Opens the body map; travel | L0 Lungs · L1 Gut · L2 Brain · L3 harder tiers |
 | **Armory** | Crafts and upgrades **weapons and armor** | L1 Spear + armor 1 · L2 Bow + armor 2 · L3 weapon tier 2 |
 | **Marrow Gym** | **Character upgrades:** buy stat levels | Each level raises the stat caps (4.4) |
 | **Adaptation Lab** | **Research what you can adapt with.** Turn blueprints from runs into adaptations | Each level allows a higher blueprint tier (4.5) |
@@ -122,7 +122,7 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 |---|---|---|---|---|
 | **Lung Infection** | airy, pale blue | air gusts that push you, alveoli bubble pillars | Oxygen, Iron | start |
 | **Gut Outbreak** | warm yellow, wet | acid pools, slippery mucus floor | Glucose, Calcium | Tree L1 |
-| **Marrow Siege** | bone white, hard | bone spike membranes, narrow pillar lanes | Iron, Calcium, Stem Crystal | Tree L2 |
+| **Brain Fever** | violet, glowing cyan neurons | folded walls, neuron-tree pillars, pulsing synapse lines on the floor, fluid pools | Iron, Calcium, Stem Crystal | Tree L2 |
 
 **Boss [Gale's call]:** rolled per visit from the bosses unlocked so far and shown on the incursion card before **Go**. The first Lungs visit is always the **Colony Colossus**. Each boss guarantees its own blueprint.
 
@@ -231,8 +231,8 @@ Tier 1 germs reuse the prototype's AI as data (Chaser, Spitter, Lobber, Bloater,
 |---|---|---|
 | **Oxygen** | common | Lungs |
 | **Glucose** | common | Gut |
-| **Iron** | uncommon | Lungs + Marrow, nodes |
-| **Calcium** | uncommon | Gut + Marrow, nodes |
+| **Iron** | uncommon | Lungs + Brain, nodes |
+| **Calcium** | uncommon | Gut + Brain, nodes |
 | **Stem Crystal** | scarce | bosses, rare nodes |
 
 - Resources are shown as small coloured crystals in the world and as a counter on the HUD.
@@ -326,7 +326,7 @@ The game stays block-out until the owner orders the visual pass. These images se
 <p><img src="art/fam_bacteria.jpg" width="49%"> <img src="art/fam_viruses.jpg" width="49%"></p>
 <p><img src="art/fam_fungi.jpg" width="49%"> <img src="art/fam_parasites.jpg" width="49%"></p>
 
-**Body parts:** Lungs, Gut, Marrow. (Being redrawn: these show arenas. The new set shows a generated level from above, full of germs, with the path from entrance to end.)
+**Body parts:** Lungs, Gut, Brain (Brain replaced Marrow in v0.9). (Being redrawn: these show arenas. The new set shows a generated level from above, full of germs, with the path from entrance to end.)
 
 <p><img src="art/room_lungs.jpg" width="32%"> <img src="art/room_gut.jpg" width="32%"> <img src="art/room_marrow.jpg" width="32%"></p>
 
@@ -381,3 +381,4 @@ The game stays block-out until the owner orders the visual pass. These images se
 | 0.6 | 18 Dec 01:05 | Owner: concept art for the whole GDD in one style. New §12.1: style rules (simple shapes, opaque glossy, no outlines), locked player, buildings L0 → rebuilt, 4 enemy family sheets, body-part rooms, items, fidelity targets, effects. The game stays block-out. |
 | 0.7 | 18 Dec 01:15 | Owner: a run is a generated level you move through to the end, killing germs placed along the way, not a chain of arenas (§2, §6). Art review: buildings don't match the style, weapons need simpler shapes, effects are barely visible, levels show arenas. All four are being redrawn; monsters stay as is. |
 | 0.8 | 18 Dec 01:30 | Owner: the town stays simple: Tree in the middle, buildings around it, tiny filler (§4.2). Building look locked: unfinished = bone columns + bricks in the building's colour, finished = built (§12.1, two new town images). |
+| 0.9 | 18 Dec 01:35 | Owner: the body map is fine; the 3 incursions are **Lungs, Gut and Brain**. Brain replaces Bone Marrow (same unlock and loot; new look and features, §5.1). The Marrow Gym building keeps its name. Env concepts for the 3 body parts are in progress. |
