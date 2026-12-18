@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.7** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
+**Version 0.8** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
 > **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
@@ -60,7 +60,8 @@ Inside a room: kill germs → they drop **resources** and **DNA** → a full DNA
 ### 4.2 Layout
 - **Fixed layout**, built from concept art (one top-down plan). Not procedural.
 - **Central square** with the **Bloodstream Tree**. Four building plots in a ring around it, joined by paths.
-- Each plot shows its building at its current level: **L0 = rubble**, L1–L3 = bigger and brighter versions.
+- **Keep it simple (owner's call):** only the Tree, the buildings and tiny scattered filler (bones, pebbles, spores). No walls, colonnades or extra props.
+- Each plot shows its building at its current level: **L0 = unfinished** (bone columns + brick piles in the building's colour), **L1 = built**. L2–L3 are a bit bigger and brighter **[Gale's call]**. Looks in §12.1.
 - Walk up to a building and press **E** to open its panel: what it does, the next level's cost and what that level unlocks.
 
 ### 4.3 Buildings (owner's list; names and levels are [Gale's call])
@@ -311,7 +312,11 @@ The game stays block-out until the owner orders the visual pass. These images se
 
 <p><img src="art/player_final.jpg" width="40%"></p>
 
-**Buildings, ruined (L0) → rebuilt (being redrawn: they don't match the town style key yet):** the Tree grows with its level (L1 → L3). The Armory, Marrow Gym, Adaptation Lab and Medicine Lab each show their ruined and rebuilt state.
+**Town (locked, owner's pick):** the Tree in the middle, the buildings around it, tiny filler. Left: every building **unfinished** (L0: bone columns + bricks in the building's colour). Right: every building **built** (L1+). Each building keeps one colour and a purpose icon on its roof.
+
+<p><img src="art/town_unfinished.jpg" width="49%"> <img src="art/town_built.jpg" width="49%"></p>
+
+**Buildings, older single-building sheets (superseded by the town images above; kept for detail only):** the Tree grows with its level (L1 → L3). The Armory, Marrow Gym, Adaptation Lab and Medicine Lab each show their ruined and rebuilt state.
 
 <p><img src="art/cal_tree.jpg" width="49%"> <img src="art/bld_armory.jpg" width="49%"></p>
 <p><img src="art/bld_marrow_gym.jpg" width="32%"> <img src="art/bld_adaptation_lab.jpg" width="32%"> <img src="art/bld_medicine_lab.jpg" width="32%"></p>
@@ -375,3 +380,4 @@ The game stays block-out until the owner orders the visual pass. These images se
 | 0.5 | 18 Dec 00:00 | Owner: 4 enemy families (Bacteria, Viruses, Fungi, Parasites), 3 germs + 1 boss each (§8). Families mix in every incursion; body parts set only look, resources and environment features (§5.1). Bosses: Colony Colossus replaces Marrow Colossus, Capsid Prime added. |
 | 0.6 | 18 Dec 01:05 | Owner: concept art for the whole GDD in one style. New §12.1: style rules (simple shapes, opaque glossy, no outlines), locked player, buildings L0 → rebuilt, 4 enemy family sheets, body-part rooms, items, fidelity targets, effects. The game stays block-out. |
 | 0.7 | 18 Dec 01:15 | Owner: a run is a generated level you move through to the end, killing germs placed along the way, not a chain of arenas (§2, §6). Art review: buildings don't match the style, weapons need simpler shapes, effects are barely visible, levels show arenas. All four are being redrawn; monsters stay as is. |
+| 0.8 | 18 Dec 01:30 | Owner: the town stays simple: Tree in the middle, buildings around it, tiny filler (§4.2). Building look locked: unfinished = bone columns + bricks in the building's colour, finished = built (§12.1, two new town images). |
