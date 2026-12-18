@@ -1,6 +1,6 @@
 # Adapt or Die — Game Design Document
 
-**Version 0.5** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
+**Version 0.6** · 18 Dec 2026 · Owner: Gale (Game Director) · Source: the owner's final plan (17 Dec, 23:15)
 
 > **How this doc works.** The owner reads the PDF and asks for changes. Each change is its own commit, so the commit history shows how the design evolves. The changelog at the end lists every version. The parts marked **[Gale's call]** are mine, and the owner can veto any of them.
 
@@ -292,6 +292,50 @@ Sketches only. The engineers own the real format.
 - **Sound:** town ambience, build/craft/UI sounds, a combat set, a music loop per biome.
 - **Juice stays mandatory:** hitstop, shake, flashes, knockback, telegraphs. It must feel good with grey blocks.
 
+### 12.1 Concept art (the target look, not in the game yet)
+
+The game stays block-out until the owner orders the visual pass. These images set the look we build toward. All were made with AI (fal.ai), using the town image below as the style key on every call.
+
+**Style rules (owner's calls):**
+- **Simple shapes:** 3–6 primitives per character, so we can rebuild them in 3D with better fidelity. Separable parts, nothing thin, no clothing.
+- **Opaque and glossy:** no translucency, organelles or nucleus (unreadable from the top-down camera). Fidelity comes from the surface: gloss, rim light, glow.
+- **Colour:** 1 main + 1 accent + 1 glow colour per character. No textures, no ink outlines.
+- **Readable at game size:** every silhouette must read at 64 px. Eyes show which way a character faces.
+
+**Style key: the town** (left) and the **body map** (right, layout reference only: it is a flat diagram, so it gets redrawn in the style at the visual pass).
+
+<p><img src="art/town_hero.jpg" width="49%"> <img src="art/body_map.jpg" width="49%"></p>
+
+**Player (locked, owner's pick):** a glossy mint cell with big eyes, violet hands and feet, and a cyan rim in-engine. Weapons are separate props held in the right hand.
+
+<p><img src="art/player_final.jpg" width="40%"></p>
+
+**Buildings, ruined (L0) → rebuilt:** the Tree grows with its level (L1 → L3). The Armory, Marrow Gym, Adaptation Lab and Medicine Lab each show their ruined and rebuilt state.
+
+<p><img src="art/cal_tree.jpg" width="49%"> <img src="art/bld_armory.jpg" width="49%"></p>
+<p><img src="art/bld_marrow_gym.jpg" width="32%"> <img src="art/bld_adaptation_lab.jpg" width="32%"> <img src="art/bld_medicine_lab.jpg" width="32%"></p>
+
+**Enemy families (first ideas):** Bacteria (green), Viruses (violet), Fungi (orange/pink), Parasites (red-brown). Each sheet shows 3 germs and the family's boss (largest). Looks follow the roles in §8 and get refined there.
+
+<p><img src="art/fam_bacteria.jpg" width="49%"> <img src="art/fam_viruses.jpg" width="49%"></p>
+<p><img src="art/fam_fungi.jpg" width="49%"> <img src="art/fam_parasites.jpg" width="49%"></p>
+
+**Body parts (incursion rooms):** Lungs, Gut, Marrow.
+
+<p><img src="art/room_lungs.jpg" width="32%"> <img src="art/room_gut.jpg" width="32%"> <img src="art/room_marrow.jpg" width="32%"></p>
+
+**Items:** weapons (sword, spear, bow) and resources (Oxygen, Glucose, Iron, Calcium, Stem Crystal).
+
+<p><img src="art/items_weapons.jpg" width="49%"> <img src="art/items_resources.jpg" width="49%"></p>
+
+**Fidelity target:** what a finished in-game frame should feel like (Lungs left, Gut right). The Gut frame is the bar for lighting and materials: warm bounce light, glossy walls, contact shadows, a lit acid pool.
+
+<p><img src="art/target_lungs.jpg" width="49%"> <img src="art/target_gut.jpg" width="49%"></p>
+
+**Effects:** the main combat moments (slash, thrust, slam, dash, impact, telegraph, acid, hurt, death, adapt).
+
+<p><img src="art/fx_contact.jpg" width="100%"></p>
+
 ---
 
 ## 13. Scope
@@ -328,3 +372,4 @@ Sketches only. The engineers own the real format.
 | 0.4 | 18 Dec 00:00 | Owner: Heroes of Hammerwatch 2 is a reference for the gameplay. Added to Overview; §6 lists what we take (hordes, room hazards + chests, town shapes the next run) and what we don't. |
 | 0.4.1 | 17 Dec 23:45 | Owner: no personal names in public docs. Names replaced with "the owner". |
 | 0.5 | 18 Dec 00:00 | Owner: 4 enemy families (Bacteria, Viruses, Fungi, Parasites), 3 germs + 1 boss each (§8). Families mix in every incursion; body parts set only look, resources and environment features (§5.1). Bosses: Colony Colossus replaces Marrow Colossus, Capsid Prime added. |
+| 0.6 | 18 Dec 01:05 | Owner: concept art for the whole GDD in one style. New §12.1: style rules (simple shapes, opaque glossy, no outlines), locked player, buildings L0 → rebuilt, 4 enemy family sheets, body-part rooms, items, fidelity targets, effects. The game stays block-out. |

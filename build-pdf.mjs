@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { chromium } from 'playwright';
 
-const body = marked.parse(readFileSync('GDD.md', 'utf8'));
+// Inline art/ images so the PDF is self-contained.
+const body = marked.parse(readFileSync('GDD.md', 'utf8'))
+  .replace(/src="(art\/[^"]+\.jpg)"/g, (_, f) => `src="data:image/jpeg;base64,${readFileSync(f).toString('base64')}"`);
 const css = `
   body { font: 10.5pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d2330; }
   h1 { font-size: 22pt; color: #0b7a8c; margin: 0 0 4pt; }
@@ -17,7 +19,9 @@ const css = `
   code { font-family: Menlo, monospace; }
   blockquote { margin: 8pt 0; padding: 6pt 10pt; background: #fff7e0; border-left: 4px solid #e0a800; }
   hr { border: 0; border-top: 1px solid #dde; margin: 12pt 0; }
-  ul { padding-left: 16pt; }`;
+  ul { padding-left: 16pt; }
+  p:has(img) { page-break-inside: avoid; }
+  img { border-radius: 4px; vertical-align: top; }`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
